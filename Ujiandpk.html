@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Ujian DPK</title>
+</head>
+	
+<body>
+<script>
+		let jumlah_pembeli = 2;
+		let transaksi = [];
+		
+		let totalPendapatanKeseluruhan = 0;
+		let pembeliDiskonBesar = 0;
+		let pembeliDiskonKecil = 0;
+		let pembeliTanpaDiskon = 0;
+	
+
+		for (let i = 1; i <= jumlah_pembeli; i++) {
+		console.log(`== Pembeli ke-${i} ==`);
+
+		let jumlah_buku = parseInt(prompt("Jumlah buku yang ingin dibeli:"));
+		let hargabuku = 5000;
+		let totalpendapatan = jumlah_buku * hargabuku;
+
+		let diskon = 0;
+		let jenisDiskon = "Tidak ada diskon";
+
+	if (jumlah_buku > 100 && jumlah_buku < 200) {
+		let diskon1 = 100 * hargabuku * 0.05;
+		let diskon2 = (jumlah_buku - 100) * hargabuku * 0.15;
+
+		diskon = diskon1 + diskon2;
+		jenisDiskon = "Mendapatkan Diskon";
+
+	} else if (jumlah_buku >= 200) {
+		let diskon1 = 100 * hargabuku * 0.07;
+		let diskon2 = 100 * hargabuku * 0.17;
+		let diskon3 = (jumlah_buku - 200) * hargabuku * 0.27;
+
+		diskon = diskon1 + diskon2 + diskon3;
+		jenisDiskon = "Diskon Besar";
+	}
+
+		let totalharga = totalpendapatan - diskon;
+		totalPendapatanKeseluruhan += totalharga;
+
+		if (jenisDiskon === "Diskon Besar") {
+		pembeliDiskonBesar++;
+		} else if (jenisDiskon === "Mendapatkan Diskon") {
+		pembeliDiskonKecil++;
+		} else {
+		pembeliTanpaDiskon++;
+		}
+		
+
+
+		transaksi.push({
+		pembeli: i,
+		buku: jumlah_buku,
+		diskon: jenisDiskon,
+		total: totalharga
+	});
+}
+
+		console.log("========== TABEL TRANSAKSI ==========");
+		console.log("(index)  Pembeli   Jumlah Buku   Jenis Diskon  Total Bayar");
+
+		transaksi.forEach((s, index) => {
+		console.log(`  ${index}        ${s.pembeli}        ${s.buku}        ${s.diskon}     ${s.total}`);
+	});
+		let ratarata = totalPendapatanKeseluruhan / jumlah_pembeli;
+		console.log("========== REKAPAN ==========");
+		console.log(`Total Pendapatan        : Rp ${totalPendapatanKeseluruhan}`);
+		console.log(`Rata-rata Pendapatan    : Rp ${ratarata}`);
+		console.log(`Pembeli Diskon Besar    : ${pembeliDiskonBesar} orang`);
+		console.log(`Pembeli Diskon Kecil    : ${pembeliDiskonKecil} orang`);
+		console.log(`Pembeli Tanpa Diskon    : ${pembeliTanpaDiskon} orang`);
+
+
+</script>
+</body>
+</html>
